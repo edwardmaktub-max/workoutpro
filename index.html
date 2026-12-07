@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0a0a0a">
 <link rel="icon" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="app.css?v=mxduy1oa">
+<link rel="stylesheet" href="app.css?v=mxdw6g8k">
 <title>WorkoutPro</title>
 </head>
 <body class="max-w-md mx-auto">
@@ -29,13 +29,13 @@
 // Auto-atualização: usa o app.js baixado do GitHub Pages se for mais novo que o do APK.
 // Se a última abertura com ele não terminou (versão quebrada), volta para o embutido.
 (function () {
-  var B = "mxduy1oa", L = localStorage, u = null, s;
+  var B = "mxdw6g8k", L = localStorage, u = null, s;
   try { u = JSON.parse(L.getItem("wp_upd")); } catch (e) {}
   if (u && L.getItem("wp_upd_tentando") === u.v) { L.setItem("wp_upd_ruim", u.v); L.removeItem("wp_upd"); u = null; }
   var usa = !!(u && u.js && u.css && parseInt(u.v, 36) > parseInt(B, 36));
   window.WP_VERSAO = usa ? u.v : B;
   if (usa) { L.setItem("wp_upd_tentando", u.v); setTimeout(function () { if (L.getItem("wp_upd_tentando") === u.v) location.reload(); }, 5000); s = document.createElement("style"); s.textContent = u.css; document.head.appendChild(s); s = document.createElement("script"); s.textContent = u.js; }
-  else { s = document.createElement("script"); s.src = "app.js?v=mxduy1oa"; }
+  else { s = document.createElement("script"); s.src = "app.js?v=mxdw6g8k"; }
   document.body.appendChild(s);
 })();
 </script>
