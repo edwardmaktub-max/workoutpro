@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="icon" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="app.css?v=mxd72as0">
+<title>WorkoutPro</title>
+</head>
+<body class="max-w-md mx-auto">
+<div id="app" class="min-h-screen pb-32">
+  <header class="px-4 pt-[max(env(safe-area-inset-top),1rem)] pb-2 flex items-center justify-between">
+    <h1 class="text-3xl font-black text-white tracking-tighter italic">WORKOUT<span class="neon-red-text">PRO</span></h1>
+    <button id="tela-cheia" class="hidden text-[10px] font-black uppercase tracking-widest text-neutral-400 border border-neutral-800 rounded-lg px-3 py-2" aria-label="Tela cheia">⛶ Tela cheia</button>
+  </header>
+  <main id="view" class="px-4 pt-2"></main>
+</div>
+<nav class="fixed bottom-0 inset-x-0 bg-[#0a0a0a] border-t border-red-900/30 pt-3 pb-[max(env(safe-area-inset-bottom),1rem)] grid grid-cols-4 z-40 shadow-[0_-10px_30px_rgba(239,68,68,0.05)]">
+  <button data-action="tab" data-tab="home" class="tab flex flex-col items-center active:scale-90 transition-transform"><span class="text-2xl mb-1">🩸</span><span class="text-[10px] font-black uppercase tracking-widest">Início</span></button>
+  <button data-action="tab" data-tab="combate" class="tab flex flex-col items-center active:scale-90 transition-transform"><span class="text-2xl mb-1">⚔️</span><span class="text-[10px] font-black uppercase tracking-widest">Treino</span></button>
+  <button data-action="tab" data-tab="progresso" class="tab flex flex-col items-center active:scale-90 transition-transform"><span class="text-2xl mb-1">📈</span><span class="text-[10px] font-black uppercase tracking-widest">Gêmeo</span></button>
+  <button data-action="tab" data-tab="dados" class="tab flex flex-col items-center active:scale-90 transition-transform"><span class="text-2xl mb-1">⚙️</span><span class="text-[10px] font-black uppercase tracking-widest">Fichas</span></button>
+</nav>
+<div id="modal" class="hidden fixed inset-0 z-50 bg-black/95 backdrop-blur-md flex items-end sm:items-center justify-center p-3"></div>
+<input id="file" type="file" class="hidden">
+<script>
+// Auto-atualização: usa o app.js baixado do GitHub Pages se for mais novo que o do APK.
+// Se a última abertura com ele não terminou (versão quebrada), volta para o embutido.
+(function () {
+  var B = "mxd72as0", L = localStorage, u = null, s;
+  try { u = JSON.parse(L.getItem("wp_upd")); } catch (e) {}
+  if (u && L.getItem("wp_upd_tentando") === u.v) { L.setItem("wp_upd_ruim", u.v); L.removeItem("wp_upd"); u = null; }
+  var usa = !!(u && u.js && u.css && parseInt(u.v, 36) > parseInt(B, 36));
+  window.WP_VERSAO = usa ? u.v : B;
+  if (usa) { L.setItem("wp_upd_tentando", u.v); s = document.createElement("style"); s.textContent = u.css; document.head.appendChild(s); s = document.createElement("script"); s.textContent = u.js; }
+  else { s = document.createElement("script"); s.src = "app.js?v=mxd72as0"; }
+  document.body.appendChild(s);
+})();
+</script>
+</body>
+</html>
