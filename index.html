@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0a0a0a">
 <link rel="icon" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="app.css?v=mxkoxcgw">
+<link rel="stylesheet" href="app.css?v=mxkpehny">
 <title>WorkoutPro</title>
 </head>
 <body class="max-w-md mx-auto">
@@ -29,7 +29,7 @@
 // Auto-atualização: usa o app.js baixado do GitHub Pages se for mais novo que o do APK.
 // Se a última abertura com ele não terminou (versão quebrada), volta para o embutido.
 (function () {
-  var B = "mxkoxcgw", L = localStorage, u = null, s;
+  var B = "mxkpehny", L = localStorage, u = null, s;
   try { u = JSON.parse(L.getItem("wp_upd")); } catch (e) {}
   // só descarta na 2ª abertura seguida que não terminou (fechar o app durante a abertura não condena a versão)
   if (u && L.getItem("wp_upd_tentando") === u.v) {
@@ -40,7 +40,7 @@
   if (u && !usa) L.removeItem("wp_upd"); // APK mais novo que a cópia baixada: libera ~1 MB
   window.WP_VERSAO = usa ? u.v : B;
   if (usa) { L.setItem("wp_upd_tentando", u.v); setTimeout(function () { if (L.getItem("wp_upd_tentando") === u.v) location.reload(); }, 15000); s = document.createElement("style"); s.textContent = u.css; document.head.appendChild(s); s = document.createElement("script"); s.textContent = u.js; }
-  else { s = document.createElement("script"); s.src = "app.js?v=mxkoxcgw"; }
+  else { s = document.createElement("script"); s.src = "app.js?v=mxkpehny"; }
   document.body.appendChild(s);
 })();
 </script>
